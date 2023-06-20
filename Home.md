@@ -1,9 +1,9 @@
 Welcome to the Openshift wiki!
 
 Study notes Red Hat OpenShift Administration I (v3.9)
-by Tomas Nevar ([tomas@lisenet.com](mailto:tomas@lisenet.com))
 
-1. Openshift Installation
+
+**1. Openshift Installation**
 [Product Documentation for OpenShift Container Platform 3.9](https://access.redhat.com/documentation/en-us/openshift_container_platform/3.9/)
 
 Installation steps:
@@ -19,7 +19,10 @@ $ oc get nodes -L region
 $ ssh root@master.lab.example.com
 $ oc adm policy add-cluster-role-to-user cluster-admin admin
 $ oc get events --sort-by='metadata.creationTimestamp'
-2. Users, Roles and Projects
+
+
+**2. Users, Roles and Projects**
+
 Create a New User
 $ oc create user alice
 $ oc create user vince --full-name="Vincent Valentine"
@@ -181,7 +184,11 @@ Pod         cpu       200m  2    -                -              -
 Pod         memory    16Mi  1Gi  -                -              -
 Container   cpu       100m  2    200m             300m           10
 Container   memory    8Mi   1Gi  100Mi            200Mi          -
+
+
 **4. OpenShift Configuration Misc**
+
+
 List Nodes Including Labels
 $ oc get nodes --show-labels
 Label a Node
@@ -399,12 +406,13 @@ Run Ansible playbook to install metrics.
 
 $ ansible-playbook /usr/share/ansible/openshift-ansible/playbooks/openshift-metrics/config.yml
 Verify Installation
+
 $ oc get pvc -n openshift-infra
 $ oc get pod -n openshift-infra
 $ oc get routes -n openshift-infra
 If something goes wrong, you can obtain diagnostic information using oc describe in each of the deployment configurations and pods. You can also use oc logs in the metrics subsystem pods and their respective deployer pods. The fix is probably to correct the Ansible variables in the inventory file.
 
-7. Image Streams
+**7. Image Streams**
 An image stream comprises any number of container images identified by tags.
 
 Import Image into OpenShift
@@ -438,7 +446,10 @@ $ oc new-app --name=testapp docker.io/centos/php-71-centos7~https://github.com/a
 Start a build and follow logs:
 
 $ oc start-build testapp --follow
-8. Monitoring Applications with Probes
+
+
+**8. Monitoring Applications with Probes**
+
 IMPORTANT: examples of readiness and liveness checks are available in the Red Hat OpenShift Container Platform 3.9 Developer Guide documentation, [chapter 34](https://access.redhat.com/documentation/en-us/openshift_container_platform/3.9/html/developer_guide/dev-guide-application-health).
 
 readinessProbe:
